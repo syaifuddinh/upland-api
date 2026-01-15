@@ -48,5 +48,7 @@ DELETE /notes/:id
 2. Run `go mod download`
 3. Run `go run cmd/server.go`
 
+When the service starts, the built-in database will be seeded with one note.
+
 ## Design decision
 This API is built using the Repository Pattern to separate the interface and data layers. The interface layer is located in `internal/controller`, and the data layer is located in `internal/repository`.
