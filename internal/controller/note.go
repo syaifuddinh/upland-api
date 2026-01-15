@@ -23,6 +23,7 @@ func NewNoteController(router fiber.Router, repository repository.NoteRepository
 	note.Post("/", h.Store)
 	note.Get("/:id", h.Show)
 	note.Put("/:id", h.Update)
+	note.Delete("/:id", h.Destroy)
 }
 
 type NoteListParam struct {
@@ -94,6 +95,22 @@ func (r *NoteControllerInterface) Update(c *fiber.Ctx) error {
 	}
 
 	err = r.repository.Update(id, body.Content)
+	if err!= nil {
+		return web.Response().WithNotFound().Send(c)
+	}
+
+	return web.Response().Send(c)
+}
+
+func (r *NoteControllerInterface) Destroy(c *fiber.Ctx) error {
+	idParam := c.Params("id")
+	id, err := strconv.Atoi(idParam)
+	if err!= nil {
+		web.Response().WithNotFound().Send(c)
+	}
+
+
+	err = r.repository.Destroy(id)
 	if err!= nil {
 		return web.Response().WithNotFound().Send(c)
 	}

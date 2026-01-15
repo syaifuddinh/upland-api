@@ -16,6 +16,7 @@ type NoteRepositoryMethod interface {
 	Show(id int) (model.NoteProps, error)
 	Store(content string) error	
 	Update(id int, content string) error	
+	Destroy(id int) error
 }
 
 func NewNoteRepository() NoteRepositoryMethod {
@@ -58,6 +59,17 @@ func (r *NoteRepositoryInterface) Update(id int, content string) error {
 	for i, note := range r.Notes {
 		if note.ID == id {
 			r.Notes[i].Content = content
+			return nil
+		}
+	}	
+
+	return fiber.NewError(http.StatusNotFound, "Note not found")
+}
+
+func (r *NoteRepositoryInterface) Destroy(id int) error {
+	for i, note := range r.Notes {
+		if note.ID == id {
+			r.Notes = append(r.Notes[:i], r.Notes[i+1:]...)
 			return nil
 		}
 	}	
